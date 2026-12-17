@@ -1,3 +1,8 @@
 # Agent skill installs (Claude Code / huashu-design etc.) — local tooling only
 .agents/
 skills-lock.json
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
