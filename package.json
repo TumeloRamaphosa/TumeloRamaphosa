@@ -1,0 +1,38 @@
+{
+  "name": "octopoda-os",
+  "version": "1.0.0",
+  "description": "Distributed Multi-Agent Operating System CLI",
+  "main": "dist/cli.js",
+  "bin": {
+    "octopoda": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "dev": "ts-node cli.ts",
+    "test": "jest"
+  },
+  "keywords": [
+    "agent",
+    "distributed",
+    "orchestration",
+    "ollama",
+    "claude",
+    "termux",
+    "droid-desk"
+  ],
+  "author": "Tumelo Ramaphosa",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.0.0",
+    "node-fetch": "^2.7.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/node-fetch": "^2.6.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "jest": "^29.0.0"
+  }
+}

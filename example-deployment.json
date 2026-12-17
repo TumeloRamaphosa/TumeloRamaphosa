@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "name": "termux-primary",
+      "address": "192.168.1.100",
+      "port": 3000,
+      "environment": "termux"
+    },
+    {
+      "name": "omalauncher-node",
+      "address": "192.168.1.101",
+      "port": 3001,
+      "environment": "omnilaunch"
+    },
+    {
+      "name": "droid-desk-vm",
+      "address": "192.168.1.102",
+      "port": 3002,
+      "environment": "droid-desk"
+    },
+    {
+      "name": "agent-zero-vm",
+      "address": "192.168.1.103",
+      "port": 3003,
+      "environment": "vm"
+    }
+  ],
+  "connections": [
+    {
+      "from": "termux-primary",
+      "to": "omalauncher-node"
+    },
+    {
+      "from": "termux-primary",
+      "to": "droid-desk-vm"
+    },
+    {
+      "from": "omalauncher-node",
+      "to": "agent-zero-vm"
+    }
+  ],
+  "llmBackends": [
+    {
+      "name": "ollama-local",
+      "type": "ollama",
+      "endpoint": "http://localhost:11434"
+    },
+    {
+      "name": "ollama-cloud",
+      "type": "ollama",
+      "endpoint": "https://api.ollama.cloud"
+    },
+    {
+      "name": "claude-main",
+      "type": "claude",
+      "apiKey": "${CLAUDE_API_KEY}"
+    }
+  ],
+  "agents": [
+    {
+      "name": "hermes-primary",
+      "type": "hermes",
+      "model": "ollama-local",
+      "node": "termux-primary"
+    },
+    {
+      "name": "agent-zero",
+      "type": "zero",
+      "model": "claude-main",
+      "node": "agent-zero-vm"
+    },
+    {
+      "name": "ao-lite-termux",
+      "type": "ao-lite",
+      "model": "ollama-local",
+      "node": "termux-primary"
+    },
+    {
+      "name": "pixel-bot-primary",
+      "type": "pixel-bot",
+      "model": "claude-main",
+      "node": "droid-desk-vm"
+    }
+  ],
+  "antigravity": {
+    "enabled": true,
+    "endpoint": "http://localhost:3001"
+  }
+}
